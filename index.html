@@ -17,7 +17,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .app{height:100%;display:grid;grid-template-columns:340px 1fr;max-width:1240px;margin:0 auto;background:var(--bg)}
 .list{background:var(--side);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.bar{background:var(--head);color:var(--head-ink);padding:12px 14px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.bar{background:var(--head);color:var(--head-ink);padding:12px 14px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.list .bar .grow{flex:1 1 100%;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.list .bar .grow small{display:inline}
 .grow{flex:1;min-width:0}
 .bar small{font-weight:400;font-size:12.5px;opacity:.88;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .adm{font-size:13px;background:rgba(255,255,255,.18);border-radius:8px;padding:5px 9px;white-space:nowrap}
@@ -38,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .status{background:#fff3cd;color:#5c4400;padding:8px 14px;font-size:13.5px;text-align:center}
 #log{flex:1;overflow-y:auto;padding:14px 5%;display:flex;flex-direction:column;gap:3px;background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:26px 26px}
 .day{align-self:center;background:var(--in);color:var(--muted);font-size:12.5px;padding:4px 12px;border-radius:8px;margin:10px 0;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-.msg{position:relative;max-width:min(78%,480px);padding:6px 10px 4px;border-radius:9px;background:var(--in);box-shadow:0 1px 1px rgba(0,0,0,.13);overflow-wrap:anywhere;margin-top:5px;align-self:flex-end}
+.msg{position:relative;max-width:min(78%,480px);padding:6px 10px 4px;padding-inline-end:26px;border-radius:9px;background:var(--in);box-shadow:0 1px 1px rgba(0,0,0,.13);overflow-wrap:anywhere;margin-top:5px;align-self:flex-end}
 .msg.mine{align-self:flex-start;background:var(--out)}
 .msg.same{margin-top:0}
 .msg.ment{box-shadow:inset 3px 0 0 var(--accent),0 1px 1px rgba(0,0,0,.13)}
@@ -94,6 +96,41 @@ form.send input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(
 .hide{display:none!important}
 @media (max-width:720px){.app{grid-template-columns:1fr}.list,.chat{grid-area:1/1}.app[data-view="list"] .chat{display:none}.app[data-view="chat"] .list{display:none}.back{display:block}#log{padding:12px 3%}.msg{max-width:88%}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.tool-panel{background:var(--bg);border-bottom:2px solid var(--accent);padding:12px 14px;display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tool-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-tabs{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.tab-btn{background:var(--bar);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.xo-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.xo-grid{display:grid;grid-template-columns:repeat(3,68px);gap:6px;direction:ltr}
+.xo-cell{width:68px;height:68px;border-radius:12px;background:var(--bar);border:1px solid var(--line);font-size:30px;font-weight:700;display:grid;place-items:center;transition:transform .1s,background .15s}
+.xo-cell:hover:not(:disabled){background:var(--line);transform:scale(1.03)}
+.xo-cell.x{color:#00a884}
+.xo-cell.o{color:#e0393e}
+.xo-cell.win{background:rgba(0,168,132,.22);border-color:var(--accent)}
+.xo-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13.5px;font-weight:600}
+.math-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.math-q{font-size:28px;font-weight:700;direction:ltr;background:var(--bar);padding:10px 24px;border-radius:12px;letter-spacing:1px}
+.math-form{display:flex;gap:8px;width:min(300px,100%)}
+.math-form input{flex:1;min-width:0;font:inherit;font-size:18px;text-align:center;color:var(--ink);background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:8px}
+.math-fb{font-size:14px;font-weight:700;min-height:20px}
+.math-fb.ok{color:var(--accent)}
+.math-fb.no{color:#e0393e}
+.code-area{width:100%;min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.45;background:#111b21;color:#e9edef;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;direction:ltr;text-align:left}
+.code-preview{width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sm-btn{padding:6px 12px;font-size:13px;font-weight:700;border-radius:8px;background:var(--bar);color:var(--ink)}
+.sm-btn.pri{background:var(--accent);color:#fff}
+.sm-btn:hover{opacity:.9}
+@media (max-width:720px){.code-grid{grid-template-columns:1fr}.xo-grid{grid-template-columns:repeat(3,62px)}.xo-cell{width:62px;height:62px;font-size:26px}}
+
+.msg-img{display:block;max-width:min(280px,100%);max-height:300px;border-radius:8px;margin:4px 0;cursor:pointer;object-fit:cover}
+.msg-audio{display:block;width:min(250px,100%);height:38px;margin:4px 0}
+.circ.rec{background:#e0393e;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.img-ov img{max-width:94vw;max-height:88vh;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -119,14 +156,82 @@ form.send input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(
       <button class="back" id="back" aria-label="Back">›</button>
       <div class="av sm" id="hAv"></div>
       <div class="grow"><div id="hName"></div><small id="hSub"></small></div>
+      <button class="adm hide" id="toolToggleBtn" type="button"></button>
     </div>
     <div class="status hide" id="status"></div>
+    <div class="tool-panel hide" id="gamesPanel">
+      <div class="tool-head">
+        <div class="tool-tabs">
+          <button type="button" class="tab-btn active" id="tabXo"></button>
+          <button type="button" class="tab-btn" id="tabMath"></button>
+        </div>
+        <button type="button" class="sm-btn" id="closeGamesBtn">✕</button>
+      </div>
+      <div id="xoBox" class="xo-wrap">
+        <div class="xo-meta">
+          <select id="xoMode" class="sm-btn" aria-label="Mode">
+            <option value="bot" id="xoOptBot"></option>
+            <option value="2p" id="xoOpt2p"></option>
+          </select>
+          <span id="xoStatus"></span>
+        </div>
+        <div class="xo-grid" id="xoGrid"></div>
+        <div class="xo-meta" id="xoScore"></div>
+        <div class="tool-actions">
+          <button type="button" class="sm-btn pri" id="xoResetBtn"></button>
+          <button type="button" class="sm-btn" id="xoShareBtn"></button>
+        </div>
+      </div>
+      <div id="mathBox" class="math-wrap hide">
+        <div class="xo-meta">
+          <select id="mathDiff" class="sm-btn" aria-label="Difficulty">
+            <option value="easy" id="mEasy"></option>
+            <option value="med" id="mMed"></option>
+            <option value="hard" id="mHard"></option>
+          </select>
+          <span id="mathScore"></span>
+        </div>
+        <div class="math-q" id="mathQ">2 + 3 = ?</div>
+        <form class="math-form" id="mathForm" autocomplete="off">
+          <input type="number" id="mathAns" inputmode="numeric" required>
+          <button type="submit" class="sm-btn pri" id="mathCheckBtn"></button>
+        </form>
+        <div class="math-fb" id="mathFb"></div>
+        <div class="tool-actions">
+          <button type="button" class="sm-btn" id="mathNewBtn"></button>
+          <button type="button" class="sm-btn" id="mathShareBtn"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-panel hide" id="codePanel">
+      <div class="tool-head">
+        <div class="tool-tabs">
+          <button type="button" class="tab-btn active" data-tpl="card" id="tplCard"></button>
+          <button type="button" class="tab-btn" data-tpl="btn" id="tplBtn"></button>
+          <button type="button" class="tab-btn" data-tpl="counter" id="tplCounter"></button>
+        </div>
+        <button type="button" class="sm-btn" id="closeCodeBtn">✕</button>
+      </div>
+      <div class="code-grid">
+        <textarea class="code-area" id="codeEditor" spellcheck="false" aria-label="Code"></textarea>
+        <iframe class="code-preview" id="codePreview" sandbox="allow-scripts" title="Preview"></iframe>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="sm-btn pri" id="codeRunBtn"></button>
+        <button type="button" class="sm-btn" id="codeClearBtn"></button>
+        <button type="button" class="sm-btn" id="codeShareBtn"></button>
+      </div>
+    </div>
     <div id="log" aria-live="polite"></div>
     <div class="replybar hide" id="replyBar"><div class="q"><b id="rbName"></b><span id="rbText"></span></div><button id="rbX" aria-label="Cancel">✕</button></div>
     <div class="sug hide" id="sug"></div>
     <div class="emojis hide" id="emojis"></div>
     <form class="send" id="sendForm" autocomplete="off">
       <button type="button" class="circ" id="emojiBtn" aria-label="Emojis">😊</button>
+      <button type="button" class="circ" id="imgBtn" aria-label="Send image">📷</button>
+      <input type="file" id="imgInput" accept="image/*" class="hide">
+      <button type="button" class="circ" id="micBtn" aria-label="Voice message">🎤</button>
       <input type="text" id="text" maxlength="1000" aria-label="Message">
       <button type="submit" class="circ go" id="goBtn" aria-label="Send">➤</button>
     </form>
@@ -201,7 +306,21 @@ const I18N = {
       'اضغط على (⌄) بجانب أي رسالة للرد عليها أو إعادة توجيهها أو حذفها.',
       'اكتب @ متبوعاً باسم صديق لعمل إشارة سريعة.'
     ],
-    rooms:{general:{name:'الجميع',desc:'المجموعة العامة'},code:{name:'برمجة',desc:'جافاسكربت وHTML وCSS'},games:{name:'ألعاب',desc:'أخبار وتحديات'}}
+    imgErr:'تعذّر إرسال الصورة، جرّب صورة أصغر.', micErr:'تعذّر الوصول للميكروفون. اسمح للمتصفح باستخدامه.', recStart:'جارٍ التسجيل... اضغط 🎤 للإرسال', imgTag:'📷 صورة', audTag:'🎤 صوت',
+    rooms:{general:{name:'الجميع',desc:'المجموعة العامة'},code:{name:'برمجة',desc:'جافاسكربت وHTML وCSS'},games:{name:'ألعاب',desc:'أخبار وتحديات'}},
+    gamesBtn:'🎮 الألعاب', codeBtn:'💻 محرر الكود',
+    tabXo:'إكس أو (XO)', tabMath:'لعبة الحساب',
+    xoBot:'ضد الكمبيوتر', xo2p:'لاعبان على نفس الجهاز',
+    xoTurn:'دور', xoWin:'الفائز', xoDraw:'تعادل!', xoRestart:'لعبة جديدة',
+    xoShare:'شارك النتيجة', xoScoreLbl:'النتائج',
+    xoShareMsg:'🎮 نتيجة إكس أو: ',
+    mEasy:'سهل', mMed:'متوسط', mHard:'صعب', mCheck:'تحقق', mNew:'سؤال جديد',
+    mShare:'شارك نقاطي', mScoreLbl:'النقاط', mStreak:'سلسلة',
+    mRight:'إجابة صحيحة! 👏', mWrong:'خطأ، الإجابة الصحيحة:',
+    mShareMsg:'🧮 نتيجتي في لعبة الحساب: ',
+    tplCard:'بطاقة ترحيب', tplBtn:'زر ملوّن', tplCounter:'عدّاد تفاعلي',
+    codeRun:'تشغيل ▶', codeClear:'مسح', codeShare:'مشاركة في الشات',
+    codeShareMsg:'💻 كود للمشاركة:\n'
   },
   en:{
     dir:'ltr', appTitle:'Friends Chat', admin:'Admin', logout:'Exit', logoutFull:'Log out',
@@ -235,7 +354,21 @@ const I18N = {
       'Tap (⌄) on any message to reply, forward, or delete.',
       'Type @ followed by a name to mention someone.'
     ],
-    rooms:{general:{name:'Everyone',desc:'General group'},code:{name:'Coding',desc:'JavaScript, HTML & CSS'},games:{name:'Games',desc:'News & challenges'}}
+    imgErr:'Could not send image, try a smaller one.', micErr:'Microphone access denied. Please allow it.', recStart:'Recording... tap 🎤 to send', imgTag:'📷 Image', audTag:'🎤 Voice',
+    rooms:{general:{name:'Everyone',desc:'General group'},code:{name:'Coding',desc:'JavaScript, HTML & CSS'},games:{name:'Games',desc:'News & challenges'}},
+    gamesBtn:'🎮 Games', codeBtn:'💻 Code Editor',
+    tabXo:'Tic-Tac-Toe', tabMath:'Math Quiz',
+    xoBot:'vs Bot', xo2p:'2 Players',
+    xoTurn:'Turn', xoWin:'Winner', xoDraw:'Draw!', xoRestart:'New Game',
+    xoShare:'Share Result', xoScoreLbl:'Score',
+    xoShareMsg:'🎮 Tic-Tac-Toe: ',
+    mEasy:'Easy', mMed:'Medium', mHard:'Hard', mCheck:'Check', mNew:'New Question',
+    mShare:'Share Score', mScoreLbl:'Points', mStreak:'Streak',
+    mRight:'Correct! 👏', mWrong:'Wrong, right answer:',
+    mShareMsg:'🧮 My Math Quiz score: ',
+    tplCard:'Welcome Card', tplBtn:'Color Button', tplCounter:'Counter App',
+    codeRun:'Run ▶', codeClear:'Clear', codeShare:'Share in Chat',
+    codeShareMsg:'💻 Shared code:\n'
   },
   fr:{
     dir:'ltr', appTitle:'Chat des Amis', admin:'Admin', logout:'Quitter', logoutFull:'Déconnexion',
@@ -269,7 +402,21 @@ const I18N = {
       'Cliquez sur (⌄) sur un message pour répondre, transférer ou supprimer.',
       'Tapez @ suivi d’un nom pour mentionner un ami.'
     ],
-    rooms:{general:{name:'Tout le monde',desc:'Groupe général'},code:{name:'Code',desc:'JS, HTML et CSS'},games:{name:'Jeux',desc:'Actus et défis'}}
+    imgErr:'Impossible d’envoyer l’image.', micErr:'Accès micro refusé.', recStart:'Enregistrement... appuyez 🎤', imgTag:'📷 Image', audTag:'🎤 Audio',
+    rooms:{general:{name:'Tout le monde',desc:'Groupe général'},code:{name:'Code',desc:'JS, HTML et CSS'},games:{name:'Jeux',desc:'Actus et défis'}},
+    gamesBtn:'🎮 Jeux', codeBtn:'💻 Éditeur',
+    tabXo:'Morpion (XO)', tabMath:'Calcul mental',
+    xoBot:'vs Robot', xo2p:'2 Joueurs',
+    xoTurn:'Tour', xoWin:'Gagnant', xoDraw:'Égalité !', xoRestart:'Rejouer',
+    xoShare:'Partager', xoScoreLbl:'Score',
+    xoShareMsg:'🎮 Morpion : ',
+    mEasy:'Facile', mMed:'Moyen', mHard:'Difficile', mCheck:'Valider', mNew:'Autre question',
+    mShare:'Partager score', mScoreLbl:'Points', mStreak:'Série',
+    mRight:'Bravo ! 👏', mWrong:'Raté, réponse :',
+    mShareMsg:'🧮 Mon score en calcul : ',
+    tplCard:'Carte', tplBtn:'Bouton', tplCounter:'Compteur',
+    codeRun:'Exécuter ▶', codeClear:'Effacer', codeShare:'Partager',
+    codeShareMsg:'💻 Code partagé :\n'
   },
   ja:{
     dir:'ltr', appTitle:'フレンドチャット', admin:'管理', logout:'ログアウト', logoutFull:'ログアウト',
@@ -303,7 +450,21 @@ const I18N = {
       '各メッセージの「⌄」から返信・転送・削除ができます。',
       '「@」の後に名前を入力するとメンションできます。'
     ],
-    rooms:{general:{name:'全体',desc:'雑談グループ'},code:{name:'プログラミング',desc:'JS・HTML・CSS'},games:{name:'ゲーム',desc:'ニュース・対戦'}}
+    imgErr:'画像を送信できませんでした。', micErr:'マイクの許可が必要です。', recStart:'録音中… 🎤で送信', imgTag:'📷 画像', audTag:'🎤 音声',
+    rooms:{general:{name:'全体',desc:'雑談グループ'},code:{name:'プログラミング',desc:'JS・HTML・CSS'},games:{name:'ゲーム',desc:'ニュース・対戦'}},
+    gamesBtn:'🎮 ゲーム', codeBtn:'💻 エディタ',
+    tabXo:'マルバツ (XO)', tabMath:'計算クイズ',
+    xoBot:'ボットと対戦', xo2p:'2人対戦',
+    xoTurn:'手番', xoWin:'勝者', xoDraw:'引き分け！', xoRestart:'もう一回',
+    xoShare:'結果を共有', xoScoreLbl:'スコア',
+    xoShareMsg:'🎮 マルバツ結果：',
+    mEasy:'かんたん', mMed:'ふつう', mHard:'むずかしい', mCheck:'回答', mNew:'次の問題',
+    mShare:'スコア共有', mScoreLbl:'得点', mStreak:'連続',
+    mRight:'正解！👏', mWrong:'不正解、正解は：',
+    mShareMsg:'🧮 計算クイズ結果：',
+    tplCard:'カード', tplBtn:'ボタン', tplCounter:'カウンター',
+    codeRun:'実行 ▶', codeClear:'クリア', codeShare:'チャットに共有',
+    codeShareMsg:'💻 共有コード：\n'
   }
 };
 
@@ -369,6 +530,7 @@ function applyLang(){
   $('gX').textContent=tr.close;
   const gl=$('gList');gl.innerHTML='';tr.guideSteps.forEach(s=>{const li=document.createElement('li');li.textContent=s;gl.appendChild(li)});
   document.querySelectorAll('#wLangs .lang-pill').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  applyToolLang();
   gate();
   renderAll();
 }
@@ -398,7 +560,7 @@ function renderList(){
     const m=document.createElement('div');m.className='meta';
     const n=document.createElement('b');n.textContent=r.name;
     const p=document.createElement('span');
-    p.textContent=last?((last.mentions||[]).some(x=>x.uid===me.id)?'@ ':'')+nameOf(last.uid)+': '+last.text:r.desc;
+    p.textContent=last?((last.mentions||[]).some(x=>x.uid===me.id)?'@ ':'')+nameOf(last.uid)+': '+(last.text||(last.media&&last.media.type==='image'?'📷':'🎤')):r.desc;
     m.append(n,p);b.append(a,m);
     if(last){const w=document.createElement('div');w.className='when';w.textContent=hm(last.ts);b.appendChild(w)}
     b.addEventListener('click',()=>{room=r.id;$('app').dataset.view='chat';$('log').dataset.first='0';renderAll()});
@@ -450,7 +612,9 @@ function renderChat(){
     if(m.reply){const q=document.createElement('button');q.className='q';
       const qb=document.createElement('b');qb.textContent=m.reply.name;const qs=document.createElement('span');qs.textContent=m.reply.text;q.append(qb,qs);
       q.addEventListener('click',()=>{const t=document.getElementById('m-'+m.reply.id);if(t){t.scrollIntoView({block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1200)}});el.appendChild(q)}
-    const t=document.createElement('div');t.className='tx';fill(t,m);el.appendChild(t);
+    if(m.media&&m.media.type==='image'){const im=document.createElement('img');im.className='msg-img';im.src=m.media.data;im.alt='image';im.addEventListener('click',()=>{$('imgFull').src=m.media.data;$('imgOv').classList.remove('hide')});el.appendChild(im)}
+    if(m.media&&m.media.type==='audio'){const au=document.createElement('audio');au.className='msg-audio';au.controls=true;au.preload='metadata';au.src=m.media.data;el.appendChild(au)}
+    if(m.text){const t=document.createElement('div');t.className='tx';fill(t,m);el.appendChild(t)}
     const f=document.createElement('div');f.className='ft';
     const tm=document.createElement('span');tm.textContent=hm(m.ts);f.appendChild(tm);
     if(mine){const k=document.createElement('span');k.className='tick';k.textContent='✓✓';f.appendChild(k)}
@@ -458,7 +622,7 @@ function renderChat(){
     const o=document.createElement('button');o.className='opt';o.textContent='⌄';o.setAttribute('aria-label','Options');o.setAttribute('aria-expanded',openMenu===m.id);
     o.addEventListener('click',e=>{e.stopPropagation();openMenu=openMenu===m.id?null:m.id;renderChat()});el.appendChild(o);
     if(openMenu===m.id){const mn=document.createElement('div');mn.className='menu';
-      mn.appendChild(act(tr.reply,()=>{replyTo={id:m.id,name:mine?tr.you:nameOf(m.uid),text:m.text.slice(0,80)};renderReply();$('text').focus();renderChat()}));
+      mn.appendChild(act(tr.reply,()=>{replyTo={id:m.id,name:mine?tr.you:nameOf(m.uid),text:(m.text||(m.media&&m.media.type==='image'?tr.imgTag:tr.audTag)).slice(0,80)};renderReply();$('text').focus();renderChat()}));
       mn.appendChild(act(tr.forward,()=>openFwd(m)));
       if(mine||isAdmin())mn.appendChild(act(tr.del,()=>wsend({type:'delete',id:m.id}),'red'));
       el.appendChild(mn)}
@@ -506,8 +670,9 @@ function renderAll(){
   renderList();renderChat();renderAdmin();
   const watching=room.startsWith('dm:')&&!dmParts(room).includes(me.id);
   const wr=me.state==='active'&&!watching&&ws&&ws.readyState===1;
-  $('text').disabled=!wr;$('goBtn').disabled=!wr;
+  $('text').disabled=!wr;$('goBtn').disabled=!wr;$('imgBtn').disabled=!wr;$('micBtn').disabled=!wr;
   $('text').placeholder=watching?tr.watchOnly:tr.inputPh;
+  syncToolPanels();
 }
 
 function wsend(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else setStatus(T().connLost)}
@@ -610,9 +775,295 @@ $('appr').addEventListener('change',e=>wsend({type:'setApproval',value:e.target.
 document.addEventListener('click',()=>{if(openMenu){openMenu=null;renderChat()}});
 EMOJIS.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',()=>{const i=$('text');i.value+=x;i.focus()});$('emojis').appendChild(b)});
 
+
+/* ---------- v2 Interactive Tools: Games (XO + Math) & Code Playground ---------- */
+let gamesOpen = false, codeOpen = false, activeGame = 'xo';
+let xoBoard = Array(9).fill(''), xoTurn = 'X', xoOver = false, xoWinLine = [], xoScores = {X:0, O:0, D:0};
+let mathCur = {a:2, b:3, op:'+', ans:5}, mathPts = 0, mathStreak = 0;
+
+const CODE_TPLS = {
+  card: `<style>\n  body{font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;background:#efeae2}\n  .card{background:#fff;padding:20px 28px;border-radius:16px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.1)}\n  h2{margin:0 0 6px;color:#008069}\n</style>\n<div class="card">\n  <h2>أهلاً يا صديقي! 👋</h2>\n  <p>عدّل النص هنا واضغط تشغيل</p>\n</div>`,
+  btn: `<style>\n  body{display:grid;place-items:center;height:100vh;margin:0;font-family:sans-serif}\n  button{background:#00a884;color:#fff;border:0;padding:12px 24px;border-radius:999px;font-size:18px;cursor:pointer}\n</style>\n<button onclick="this.style.background='#'+Math.floor(Math.random()*16777215).toString(16)">غيّر لوني! 🎨</button>`,
+  counter: `<style>\n  body{display:flex;gap:14px;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;font-size:26px}\n  button{width:46px;height:46px;border-radius:50%;border:0;background:#008069;color:#fff;font-size:24px;cursor:pointer}\n</style>\n<button onclick="n.textContent=--c">-</button>\n<b id="n">0</b>\n<button onclick="n.textContent=++c">+</button>\n<script>let c=0;<\/script>`
+};
+
+function applyToolLang(){
+  const tr = T();
+  $('tabXo').textContent = tr.tabXo;
+  $('tabMath').textContent = tr.tabMath;
+  $('xoOptBot').textContent = tr.xoBot;
+  $('xoOpt2p').textContent = tr.xo2p;
+  $('xoResetBtn').textContent = tr.xoRestart;
+  $('xoShareBtn').textContent = tr.xoShare;
+  $('mEasy').textContent = tr.mEasy;
+  $('mMed').textContent = tr.mMed;
+  $('mHard').textContent = tr.mHard;
+  $('mathCheckBtn').textContent = tr.mCheck;
+  $('mathNewBtn').textContent = tr.mNew;
+  $('mathShareBtn').textContent = tr.mShare;
+  $('tplCard').textContent = tr.tplCard;
+  $('tplBtn').textContent = tr.tplBtn;
+  $('tplCounter').textContent = tr.tplCounter;
+  $('codeRunBtn').textContent = tr.codeRun;
+  $('codeClearBtn').textContent = tr.codeClear;
+  $('codeShareBtn').textContent = tr.codeShare;
+  renderXo();
+  renderMathScore();
+  syncToolPanels();
+}
+
+function syncToolPanels(){
+  const tr = T();
+  const btn = $('toolToggleBtn');
+  if (room === 'games') {
+    btn.classList.remove('hide');
+    btn.textContent = tr.gamesBtn;
+    $('gamesPanel').classList.toggle('hide', !gamesOpen);
+    $('codePanel').classList.add('hide');
+  } else if (room === 'code') {
+    btn.classList.remove('hide');
+    btn.textContent = tr.codeBtn;
+    $('codePanel').classList.toggle('hide', !codeOpen);
+    $('gamesPanel').classList.add('hide');
+  } else {
+    btn.classList.add('hide');
+    $('gamesPanel').classList.add('hide');
+    $('codePanel').classList.add('hide');
+  }
+}
+
+/* Tic-Tac-Toe (XO) */
+const XO_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function checkXoWin(b){
+  for (const l of XO_LINES) {
+    if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return {winner:b[l[0]], line:l};
+  }
+  return b.every(Boolean) ? {winner:'D', line:[]} : null;
+}
+function botMove(){
+  const empty = xoBoard.map((v,i)=>v?-1:i).filter(i=>i>=0);
+  if (!empty.length) return;
+  // Win or block first, else center, else random
+  for (const sym of ['O','X']) {
+    for (const i of empty) {
+      const test = xoBoard.slice(); test[i] = sym;
+      if (checkXoWin(test)?.winner === sym) return i;
+    }
+  }
+  if (empty.includes(4)) return 4;
+  return empty[Math.floor(Math.random()*empty.length)];
+}
+function playXo(idx){
+  if (xoOver || xoBoard[idx]) return;
+  xoBoard[idx] = xoTurn;
+  let res = checkXoWin(xoBoard);
+  if (!res && $('xoMode').value === 'bot' && xoTurn === 'X') {
+    const bi = botMove();
+    if (bi !== undefined) xoBoard[bi] = 'O';
+    res = checkXoWin(xoBoard);
+  } else if (!res) {
+    xoTurn = xoTurn === 'X' ? 'O' : 'X';
+  }
+  if (res) {
+    xoOver = true;
+    xoWinLine = res.line;
+    xoScores[res.winner]++;
+  }
+  renderXo();
+}
+function resetXo(){
+  xoBoard = Array(9).fill('');
+  xoTurn = 'X';
+  xoOver = false;
+  xoWinLine = [];
+  renderXo();
+}
+function renderXo(){
+  const tr = T();
+  const grid = $('xoGrid'); grid.innerHTML = '';
+  xoBoard.forEach((v, i) => {
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'xo-cell' + (v==='X'?' x':v==='O'?' o':'') + (xoWinLine.includes(i)?' win':'');
+    c.textContent = v;
+    c.disabled = xoOver || !!v;
+    c.addEventListener('click', () => playXo(i));
+    grid.appendChild(c);
+  });
+  const res = checkXoWin(xoBoard);
+  $('xoStatus').textContent = res
+    ? (res.winner === 'D' ? tr.xoDraw : `${tr.xoWin}: ${res.winner}`)
+    : `${tr.xoTurn}: ${xoTurn}`;
+  $('xoScore').textContent = `${tr.xoScoreLbl} — X: ${xoScores.X} | O: ${xoScores.O} | =: ${xoScores.D}`;
+}
+
+/* Math Quiz */
+function newMathQ(){
+  const d = $('mathDiff').value;
+  const max = d === 'easy' ? 12 : d === 'med' ? 40 : 100;
+  const ops = d === 'easy' ? ['+','-'] : ['+','-','×'];
+  const op = ops[Math.floor(Math.random()*ops.length)];
+  let a = Math.floor(Math.random()*max) + 1;
+  let b = Math.floor(Math.random()*(op === '×' ? Math.min(12, max) : max)) + 1;
+  if (op === '-' && b > a) [a, b] = [b, a];
+  const ans = op === '+' ? a + b : op === '-' ? a - b : a * b;
+  mathCur = {a, b, op, ans};
+  $('mathQ').textContent = `${a} ${op} ${b} = ?`;
+  $('mathAns').value = '';
+  $('mathFb').textContent = '';
+  $('mathFb').className = 'math-fb';
+}
+function renderMathScore(){
+  const tr = T();
+  $('mathScore').textContent = `${tr.mScoreLbl}: ${mathPts} · ${tr.mStreak}: ${mathStreak}`;
+}
+
+/* Code Playground */
+function loadTpl(key){
+  $('codeEditor').value = CODE_TPLS[key] || CODE_TPLS.card;
+  document.querySelectorAll('#codePanel .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === key));
+  runCode();
+}
+function runCode(){
+  $('codePreview').srcdoc = $('codeEditor').value;
+}
+
+/* Wire v2 events */
+$('toolToggleBtn').addEventListener('click', () => {
+  if (room === 'games') { gamesOpen = !gamesOpen; if (gamesOpen && activeGame === 'math') $('mathAns').focus(); }
+  else if (room === 'code') { codeOpen = !codeOpen; if (codeOpen && !$('codeEditor').value.trim()) loadTpl('card'); }
+  syncToolPanels();
+});
+$('closeGamesBtn').addEventListener('click', () => { gamesOpen = false; syncToolPanels(); });
+$('closeCodeBtn').addEventListener('click', () => { codeOpen = false; syncToolPanels(); });
+$('tabXo').addEventListener('click', () => { activeGame = 'xo'; $('tabXo').classList.add('active'); $('tabMath').classList.remove('active'); $('xoBox').classList.remove('hide'); $('mathBox').classList.add('hide'); });
+$('tabMath').addEventListener('click', () => { activeGame = 'math'; $('tabMath').classList.add('active'); $('tabXo').classList.remove('active'); $('mathBox').classList.remove('hide'); $('xoBox').classList.add('hide'); $('mathAns').focus(); });
+$('xoMode').addEventListener('change', resetXo);
+$('xoResetBtn').addEventListener('click', resetXo);
+$('xoShareBtn').addEventListener('click', () => {
+  const tr = T();
+  wsend({type:'send', room:'games', text:`${tr.xoShareMsg}X=${xoScores.X} | O=${xoScores.O} | ${tr.xoDraw.replace(/!|！/g,'')}=${xoScores.D}`});
+});
+$('mathDiff').addEventListener('change', newMathQ);
+$('mathNewBtn').addEventListener('click', newMathQ);
+$('mathForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const tr = T();
+  const val = Number($('mathAns').value);
+  const fb = $('mathFb');
+  if (val === mathCur.ans) {
+    mathPts += 10; mathStreak++;
+    fb.textContent = tr.mRight; fb.className = 'math-fb ok';
+    renderMathScore();
+    setTimeout(newMathQ, 700);
+  } else {
+    mathStreak = 0;
+    fb.textContent = `${tr.mWrong} ${mathCur.ans}`; fb.className = 'math-fb no';
+    renderMathScore();
+  }
+});
+$('mathShareBtn').addEventListener('click', () => {
+  const tr = T();
+  wsend({type:'send', room:'games', text:`${tr.mShareMsg}${mathPts} (${tr.mStreak}: ${mathStreak})`});
+});
+document.querySelectorAll('#codePanel .tab-btn').forEach(b => b.addEventListener('click', () => loadTpl(b.dataset.tpl)));
+$('codeRunBtn').addEventListener('click', runCode);
+$('codeClearBtn').addEventListener('click', () => { $('codeEditor').value = ''; $('codePreview').srcdoc = ''; });
+$('codeShareBtn').addEventListener('click', () => {
+  const code = $('codeEditor').value.trim();
+  if (!code) return;
+  const tr = T();
+  wsend({type:'send', room:'code', text:(tr.codeShareMsg + code).slice(0, 990)});
+});
+
+newMathQ();
+resetXo();
+loadTpl('card');
+
+
+/* ---------- v3 Media: Image Upload (compressed) & Voice Note Recorder ---------- */
+$('imgOv').addEventListener('click', () => $('imgOv').classList.add('hide'));
+$('imgBtn').addEventListener('click', () => $('imgInput').click());
+$('imgInput').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 900;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) {
+        if (w >= h) { h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL('image/jpeg', 0.72);
+      if (dataUrl.length > 1150000) { setStatus(T().imgErr); setTimeout(()=>setStatus(''), 3000); return; }
+      wsend({type:'send', room, text:$('text').value.trim(), replyId:replyTo&&replyTo.id, media:{type:'image', data:dataUrl}});
+      $('text').value = ''; replyTo = null; renderReply();
+    };
+    img.onerror = () => { setStatus(T().imgErr); setTimeout(()=>setStatus(''), 3000); };
+    img.src = String(reader.result);
+  };
+  reader.readAsDataURL(file);
+});
+
+let mediaRec = null, recChunks = [], recStopTimer = null, recTickTimer = null, recSec = 0;
+function stopRecUi(){
+  $('micBtn').classList.remove('rec');
+  $('micBtn').textContent = '🎤';
+  clearTimeout(recStopTimer); clearInterval(recTickTimer);
+  setStatus('');
+}
+$('micBtn').addEventListener('click', async () => {
+  if (mediaRec && mediaRec.state === 'recording') {
+    mediaRec.stop();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    setStatus(T().micErr); setTimeout(()=>setStatus(''), 3500); return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks = []; recSec = 0;
+    const opts = MediaRecorder.isTypeSupported('audio/webm') ? {mimeType:'audio/webm'}
+      : (MediaRecorder.isTypeSupported('audio/mp4') ? {mimeType:'audio/mp4'} : undefined);
+    mediaRec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+    const mime = mediaRec.mimeType || 'audio/webm';
+    mediaRec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      stopRecUi();
+      const blob = new Blob(recChunks, {type:mime});
+      if (blob.size < 200) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        const durl = String(fr.result);
+        if (durl.length > 1350000) { setStatus(T().imgErr); setTimeout(()=>setStatus(''), 3000); return; }
+        wsend({type:'send', room, text:'', replyId:replyTo&&replyTo.id, media:{type:'audio', data:durl}});
+        replyTo = null; renderReply();
+      };
+      fr.readAsDataURL(blob);
+    };
+    mediaRec.start();
+    $('micBtn').classList.add('rec');
+    $('micBtn').textContent = '⏹';
+    setStatus(`${T().recStart} (0s)`);
+    recTickTimer = setInterval(() => { recSec++; setStatus(`${T().recStart} (${recSec}s)`); }, 1000);
+    recStopTimer = setTimeout(() => { if (mediaRec && mediaRec.state === 'recording') mediaRec.stop(); }, 30000);
+  } catch(err) {
+    stopRecUi();
+    setStatus(T().micErr); setTimeout(()=>setStatus(''), 3500);
+  }
+});
+
 applyTheme();
 applyLang();
 connect();
 </script>
+<div class="ov img-ov hide" id="imgOv"><img id="imgFull" alt=""></div>
 </body>
 </html>

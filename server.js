@@ -137,7 +137,7 @@ const server = http.createServer((req, res) => {
       if (err) { res.writeHead(500); return res.end('index.html missing'); }
       res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
-        'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; frame-ancestors 'none'",
+        'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; frame-ancestors 'none'",
       });
       res.end(data);
     });
@@ -152,7 +152,7 @@ const server = http.createServer((req, res) => {
 });
 
 /* ---------- chat logic ---------- */
-const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 8192 });
+const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2 * 1024 * 1024 });
 const sockets = new Set();
 const dmParts = r => r.split(':').slice(1);
 const dmRoom = (a, b) => 'dm:' + [a, b].sort().join(':');
@@ -215,26 +215,45 @@ function handleSend(ws, u, d) {
   ws.times = (ws.times || []).filter(t => now - t < 10000);
   if (ws.times.length >= 15) return send(ws, { type: 'error', text: 'أنت ترسل بسرعة كبيرة. انتظر قليلاً.' });
   ws.times.push(now);
-  let text, reply = null, fwd = false, mentions = [];
+  let text = '', reply = null, fwd = false, mentions = [], media = null;
   if (typeof d.forward === 'string') {
     const src = db.messages.find(m => m.id === d.forward);
     if (!src || !canSee(u, src)) return send(ws, { type: 'error', text: 'تعذّرت إعادة التوجيه.' });
-    text = src.text; fwd = true;
+    text = src.text; media = src.media || null; fwd = true;
   } else {
     text = typeof d.text === 'string' ? d.text.trim().slice(0, MAX_TEXT) : '';
-    if (!text) return;
-    mentions = parseMentions(text);
+    if (d.media && typeof d.media === 'object' && typeof d.media.data === 'string') {
+      const mt = d.media.type, md = d.media.data;
+      if (mt === 'image' && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(md) && md.length <= 1200000) {
+        media = { type: 'image', data: md };
+      } else if (mt === 'audio' && /^data:audio\/(webm|ogg|mp4|mpeg|aac|wav|x-m4a);base64,/i.test(md.split(';')[0] + ';base64,') && md.includes(';base64,') && md.length <= 1400000) {
+        media = { type: 'audio', data: md };
+      } else {
+        return send(ws, { type: 'error', text: 'حجم أو نوع الملف غير مدعوم.' });
+      }
+    }
+    if (!text && !media) return;
+    mentions = text ? parseMentions(text) : [];
     if (typeof d.replyId === 'string') {
       const src = db.messages.find(m => m.id === d.replyId);
       if (src && src.room === d.room && canSee(u, src)) {
         const a = db.users[src.uid];
-        reply = { id: src.id, name: a ? a.username : 'عضو', text: src.text.slice(0, 80) };
+        const preview = src.text || (src.media ? (src.media.type === 'image' ? '📷 صورة' : '🎤 رسالة صوتية') : '');
+        reply = { id: src.id, name: a ? a.username : 'عضو', text: preview.slice(0, 80) };
       }
     }
   }
-  const m = { id: 'm' + crypto.randomBytes(7).toString('hex'), room: d.room, uid: u.id, text, ts: now, reply, fwd, mentions };
+  const m = { id: 'm' + crypto.randomBytes(7).toString('hex'), room: d.room, uid: u.id, text, ts: now, reply, fwd, mentions, media };
   db.messages.push(m);
   if (db.messages.length > MAX_STORED) db.messages.splice(0, db.messages.length - MAX_STORED);
+  // Keep data.json compact by retaining full media payloads for the latest 250 media messages
+  let mCount = 0;
+  for (let i = db.messages.length - 1; i >= 0; i--) {
+    if (db.messages[i].media) {
+      mCount++;
+      if (mCount > 250) { db.messages[i].media = null; if (!db.messages[i].text) db.messages[i].text = '⌛ انتهت صلاحية الوسائط'; }
+    }
+  }
   save();
   each((s, v) => { if (canSee(v, m)) send(s, { type: 'msg', m }); });
 }
