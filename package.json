@@ -1,0 +1,9 @@
+{
+  "name": "friends-chat",
+  "version": "1.0.0",
+  "description": "Arabic WhatsApp-style chat with admin, private chats, mentions, replies and forwarding",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
